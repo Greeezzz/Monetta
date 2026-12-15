@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0d3b2e;
+  --color-forest-600: #165241;
+  --color-mint: #7be495;
+  --color-coin: #f5b041;
+  --color-cream: #f8f7f2;
+  --color-danger: #e53e3e;
+  --color-danger-ink: #b42323;
+  --color-income-ink: #0b6e5b;
+  --color-ink: #13221d;
+  --color-muted: #586761;
+  --color-line: #dcdacd;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Sudut tajam: 2px untuk kontrol, 4px paling besar. */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Angka uang, persen, dan tanggal: lebar tetap supaya kolom sejajar. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-forest text-white hover:bg-forest-600 active:bg-ink;
+  }
+  .btn-outline {
+    @apply btn border border-forest text-forest hover:bg-forest hover:text-white;
+  }
+  .btn-premium {
+    @apply btn bg-coin text-forest hover:brightness-95;
+  }
+  .btn-text {
+    @apply btn px-2 text-muted underline-offset-4 hover:text-ink hover:underline;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-sm border border-muted bg-white px-3 text-base text-ink focus:border-forest sm:text-sm;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold;
+  }
+  .panel {
+    @apply rounded-sm border border-ink/25 bg-white p-4;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest-600);
+  outline-offset: 2px;
+}
+
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--color-mint);
+}
+
+dialog {
+  border: 1px solid var(--color-ink);
+}
+
+dialog::backdrop {
+  background: rgb(13 59 46 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  section {
+    break-inside: avoid;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
